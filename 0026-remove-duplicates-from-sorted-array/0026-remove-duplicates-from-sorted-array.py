@@ -1,14 +1,15 @@
 class Solution:
     def removeDuplicates(self, nums: list[int]) -> int:
-       i=0
-       c=0
-       if not nums:
-        return 0
-
-       for j in range(1,len(nums)):
-        if nums[j]!=nums[i]:
-                i+=1
-                nums[i]=nums[j]
-                
     
-       return i+1
+        unique=1
+        cm=1
+        officer=0
+        while cm<len(nums):
+            if nums[cm]==nums[cm-1]:
+                  cm+=1
+                  continue
+            nums[officer+1]=nums[cm]
+            officer+=1
+            cm+=1
+            unique+=1
+        return unique
