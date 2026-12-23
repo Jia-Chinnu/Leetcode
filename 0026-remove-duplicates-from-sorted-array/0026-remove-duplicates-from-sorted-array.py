@@ -5,9 +5,9 @@ class Solution:
         cm=1
         officer=0
         while cm<len(nums):
-            if nums[cm]==nums[cm-1]:
-                  cm+=1
-                  continue
+            if  nums[cm]==nums[cm-1]:
+                cm+=1
+                continue
             nums[officer+1]=nums[cm]
             officer+=1
             cm+=1
