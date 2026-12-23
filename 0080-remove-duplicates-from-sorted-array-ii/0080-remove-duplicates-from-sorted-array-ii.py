@@ -8,7 +8,7 @@ class Solution:
                 cm+=1
                 continue
             nums[officer+1]=nums[cm]
+            officer+=1
             cm+=1
             unique+=1
-            officer+=1
         return unique
