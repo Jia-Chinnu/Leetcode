@@ -1,9 +1,9 @@
 class Solution:
     def twoSum(self, numbers: list[int], target: int) -> list[int]:
-       left=0
-       right=len(numbers)-1
-       while left<right:
-        sumi=numbers[right]+numbers[left]
+      left=0
+      right=len(numbers)-1
+      while left<right:
+        sumi=numbers[left]+numbers[right]
         if sumi==target:
             return left+1,right+1
             left+=1
