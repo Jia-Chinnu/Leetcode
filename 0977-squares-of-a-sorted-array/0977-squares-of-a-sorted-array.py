@@ -1,35 +1,31 @@
 class Solution:
-    def sortedSquares(self, nums):
+    def sortedSquares(self, nums: list[int]) -> list[int]:
+        res=[]
         neg=[]
-        pos=[]
-        for i in range(len(nums)):
-            if nums[i]<0:
-                neg.append(nums[i])
-                i+=1
+        for i in nums:
+            if i<0:
+                neg.append(i*i)
             else:
-                pos.append(nums[i])
-        for i in range(len(neg)):
-            neg[i]=neg[i]*neg[i]
-        for j in range(len(pos)):
-            pos[j]=pos[j]*pos[j]
-        neg.reverse()
-        i=0
-        j=0
-        ans=[]
+                res.append(i*i)
+        mes=[]
+        left=0
+        right =0
+        neg.sort()
         
-        while(i<len(neg) and j<len(pos)):
-            if neg[i]<pos[j]:
-                ans.append(neg[i])
-                i+=1
-            else:
-                ans.append(pos[j])
-                j+=1
-        while(i<len(neg)):
-            ans.append(neg[i])
-            i+=1
-        while(j<len(pos)):
-            ans.append(pos[j])
-            j+=1
-        return ans
-              
+        while left<len(neg) and right<len(res):
+            if neg[left]<=res[right]:
+                mes.append(neg[left])
+                left+=1
+            elif res[right]<neg[left]:
+                mes.append(res[right])
+                right+=1
+        while left<len(neg):
+            mes.append(neg[left])
+            left+=1
+        while right<len(res):
+            mes.append(res[right])
+            right+=1
+        return mes
+
+
             
